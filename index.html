@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090817">
+<title>FANG KAI XIN // BIRTHDAY.exe</title>
+<style>
+:root{--bg:#080817;--panel:rgba(18,17,43,.82);--cyan:#55f6ff;--pink:#ff4fd8;--violet:#9b72ff;--text:#f3f2ff;--muted:#a6a4c7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 10%,#25104b 0,transparent 38%),radial-gradient(ellipse at 85% 25%,#071f42 0,transparent 34%),var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(120,120,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(120,120,255,.15) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:-1}
+a{color:var(--cyan)}button,input,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:min(100% - 32px,980px);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;color:var(--muted);font:11px ui-monospace,monospace;letter-spacing:2px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#65ffbd;box-shadow:0 0 12px #65ffbd;margin-right:8px}
+.hero{min-height:78vh;display:grid;place-items:center;text-align:center;padding:50px 0 70px;position:relative}.eyebrow{color:var(--cyan);font:12px ui-monospace,monospace;letter-spacing:4px}.hero h1{font-size:clamp(44px,11vw,100px);line-height:.98;margin:20px 0 16px;letter-spacing:-4px;text-shadow:0 0 18px #a44dff88,0 0 45px #3deeff55}.hero h1 span{color:var(--pink)}.sub{color:var(--muted);font-size:15px;line-height:1.8}.glitch{display:inline-block;border:1px solid #ffffff26;padding:9px 14px;border-radius:99px;background:#ffffff08;color:#dcd8ff;font:11px ui-monospace,monospace;margin-top:16px}
+.btn{border:1px solid #6d63b8;background:linear-gradient(110deg,#39236c,#152b55);color:white;border-radius:12px;padding:13px 18px;box-shadow:0 0 22px #8a5cff22;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 0 28px #8a5cff66}.btn.primary{border-color:#68f4ff88;background:linear-gradient(110deg,#3b1d72,#12445a)}.btn.small{padding:9px 12px;font-size:13px}
+.section{padding:28px 0 56px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}.kicker{font:10px ui-monospace,monospace;color:var(--cyan);letter-spacing:3px}.section h2{font-size:clamp(24px,5vw,34px);margin:7px 0 0}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.panel{background:linear-gradient(145deg,#17152fdd,#0d1428e8);border:1px solid #8d7bff33;border-radius:20px;padding:20px;box-shadow:0 12px 45px #0005;backdrop-filter:blur(12px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{min-height:140px;display:flex;flex-direction:column;justify-content:space-between}.tile .emoji{font-size:28px}.tile strong{font-size:17px}.tile p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.timeline{display:grid;gap:12px}.memory{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start}.memory .num{width:38px;height:38px;display:grid;place-items:center;border:1px solid #55f6ff66;border-radius:12px;color:var(--cyan);font:12px ui-monospace,monospace}.memory h3{margin:2px 0 5px;font-size:15px}.memory p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.upload{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid #ffffff24}.placeholder{aspect-ratio:1;border:1px dashed #8d7bff66;border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;padding:8px}
+.letter{font-size:15px;line-height:2;color:#e7e3ff;white-space:pre-line}.letter b{color:var(--cyan)}
+.gamebox{text-align:center}.game-number{font:700 50px ui-monospace,monospace;color:var(--cyan);text-shadow:0 0 20px #55f6ff77;margin:12px}.game-result{min-height:26px;color:var(--pink);font-weight:700}
+.footer{text-align:center;padding:30px 0 55px;color:#777493;font:10px ui-monospace,monospace;letter-spacing:1px}
+.overlay{position:fixed;inset:0;background:#05040eeF;z-index:10;display:grid;place-items:center;padding:20px}.unlock{width:min(100%,420px);text-align:center}.unlock h2{font-size:30px;margin:8px 0}.unlock input{width:100%;margin:16px 0 10px;background:#09091b;border:1px solid #6659a8;color:white;padding:14px;border-radius:12px;text-align:center;letter-spacing:5px;outline:none}.hint{font-size:11px;color:#8d89ad;line-height:1.6}.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#201b40;border:1px solid #9b72ff88;padding:11px 16px;border-radius:99px;z-index:20;font-size:13px;box-shadow:0 8px 30px #0008}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{min-height:82vh}.panel{padding:25px}.photos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.panel{padding:16px}.hero h1{letter-spacing:-2px}}
+
+.dossier{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(19,20,48,.96),rgba(8,18,37,.96))}
+.dossier:after{content:"TOP SECRET";position:absolute;right:-16px;top:82px;font:700 32px ui-monospace,monospace;letter-spacing:5px;color:#ff4fd8;opacity:.055;transform:rotate(90deg);pointer-events:none}
+.dossier-top,.dossier-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#8dabc5;font:10px ui-monospace,monospace;letter-spacing:1px}
+.stamp{color:#ff7dbf;border:1px solid #ff4fd877;padding:5px 8px;transform:rotate(-3deg);letter-spacing:2px}
+.profile{display:flex;align-items:center;gap:17px;padding:25px 0 20px}
+.profile-mark{width:82px;height:82px;flex:0 0 82px;display:grid;place-items:center;border:1px solid #55f6ff88;border-radius:18px;background:linear-gradient(145deg,#19264b,#261541);font:700 21px ui-monospace,monospace;color:#eafcff;box-shadow:inset 0 0 24px #55f6ff16,0 0 24px #55f6ff18}
+.profile-mark span{color:var(--pink)}.profile h3{font-size:25px;margin:5px 0}.profile p{margin:0}
+.scanline{height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent);box-shadow:0 0 12px #55f6ff88;margin:3px 0 22px;position:relative}
+.scanline:after{content:"";position:absolute;left:0;top:-2px;width:28%;height:5px;background:#55f6ff;filter:blur(5px);animation:scan 4s ease-in-out infinite alternate}
+@keyframes scan{from{left:0}to{left:72%}}
+.intel-title{display:flex;justify-content:space-between;align-items:center;color:#e9e7ff;font-size:14px;font-weight:700;margin-bottom:8px}
+.intel-list{display:grid}.intel-item{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;padding:15px 0;border-bottom:1px solid #8d7bff22}
+.intel-item>b{color:var(--cyan);font:12px ui-monospace,monospace;padding-top:3px}.intel-item strong{font-size:14px}
+.intel-item p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+.intel-item em{font:9px ui-monospace,monospace;color:#70dbe4;font-style:normal;letter-spacing:1px;padding-top:4px}
+.decrypt-box{margin-top:20px;padding:17px;border:1px solid #9b72ff55;border-radius:14px;background:linear-gradient(110deg,#21163b88,#10243b88)}
+.decrypt-box p{margin:8px 0 13px}.secret-message{margin-top:15px;padding:14px;border-left:2px solid var(--pink);background:#ff4fd80b;color:#e9e5ff;font-size:14px;line-height:1.9;animation:reveal .6s ease both}
+.secret-message strong{display:block;color:var(--cyan);margin-top:8px}
+@keyframes reveal{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.dossier-bottom{margin-top:18px;padding-top:12px;border-top:1px dashed #8d7bff33}
+@media(max-width:390px){.intel-item{grid-template-columns:28px 1fr}.intel-item em{grid-column:2}.profile-mark{width:68px;height:68px;flex-basis:68px}}
+
+
+/* V3 // Birthday Password Cracker */
+.cracker-panel{position:relative;overflow:hidden;text-align:center;background:linear-gradient(145deg,#17152fef,#0b1830f2);border-color:#55f6ff55}
+.cracker-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#55f6ff08 48%,transparent 70%);transform:translateX(-100%);animation:crackerSweep 6s ease-in-out infinite}
+@keyframes crackerSweep{55%,100%{transform:translateX(100%)}}
+.cracker-content{position:relative;z-index:1}
+.cracker-code{display:flex;justify-content:center;gap:10px;margin:20px 0}
+.cracker-digit{width:clamp(58px,18vw,76px);height:68px;border:1px solid #6f66b8;border-radius:13px;background:#08091c;color:var(--cyan);font:700 32px ui-monospace,monospace;text-align:center;outline:none;box-shadow:inset 0 0 18px #55f6ff0b,0 0 15px #9b72ff12}
+.cracker-digit:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55f6ff20,0 0 22px #55f6ff33}
+.cracker-meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.cracker-chip{border:1px solid #9b72ff55;border-radius:99px;padding:6px 10px;color:#c9c2f4;background:#9b72ff0c;font:11px ui-monospace,monospace}
+.cracker-feedback{min-height:52px;display:grid;place-items:center;margin:14px 0;padding:12px;border:1px solid #55f6ff25;border-radius:12px;background:#080d20aa;color:#c9c5e8;font-size:14px;line-height:1.65}
+.cracker-feedback.good{border-color:#65ffbd88;color:#8fffd0;box-shadow:0 0 24px #65ffbd18}
+.cracker-feedback.bad{border-color:#ff4fd866;color:#ff9be8}
+.cracker-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.cracker-history{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;text-align:left}
+.cracker-attempt{padding:9px;border:1px solid #8d7bff2b;border-radius:10px;background:#ffffff06;color:#aaa6ca;font:11px ui-monospace,monospace}
+.cracker-attempt b{display:block;color:#e8e4ff;font-size:15px;margin-bottom:3px}
+.cracker-success{animation:crackerUnlock .8s ease both}
+@keyframes crackerUnlock{0%{transform:scale(.96);filter:blur(5px);opacity:.2}60%{transform:scale(1.025);filter:brightness(1.6)}100%{transform:scale(1);filter:none;opacity:1}}
+.cracker-blessing{margin-top:14px;padding:16px;border:1px solid #65ffbd66;border-radius:14px;background:linear-gradient(120deg,#65ffbd0d,#55f6ff0d);color:#e6fff5;line-height:1.9}
+@media(max-width:390px){.cracker-code{gap:7px}.cracker-digit{height:60px}.cracker-history{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ================= V4 // THE LAST CANDLE 最后一支蜡烛 ================= */
+body.v4-lock{overflow:hidden}
+.v4-stage{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(10px,2.4vh,22px);padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 20px);
+  background:radial-gradient(ellipse at 50% 30%,#1b1244 0,#08071a 58%,#030209 100%);
+  overflow-x:hidden;overflow-y:auto;opacity:0;transition:opacity .9s ease}
+.v4-stage.on{opacity:1}
+.v4-stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.v4-star{position:absolute;width:2px;height:2px;border-radius:50%;background:#cfeaff;opacity:0;
+  animation:v4twinkle var(--dur,4s) ease-in-out var(--delay,0s) infinite alternate}
+@keyframes v4twinkle{from{opacity:.05;transform:scale(.6)}to{opacity:.8;transform:scale(1.2)}}
+.v4-holo{position:absolute;left:50%;top:36%;width:min(126vw,600px);height:min(126vw,600px);transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(85,246,255,.14),rgba(155,114,255,.08) 45%,transparent 70%);
+  filter:blur(14px);opacity:.4;transition:opacity 1.4s ease,background 1.4s ease;pointer-events:none}
+.v4-stage.lit .v4-holo{opacity:.95;background:radial-gradient(circle,rgba(130,255,232,.26),rgba(155,114,255,.16) 45%,transparent 72%)}
+.v4-stage.blown .v4-holo{opacity:.1;transition:opacity 1.8s ease}
+
+/* 全息蛋糕 */
+.v4-cake{position:relative;flex:0 0 auto;width:clamp(206px,62vw,262px);height:clamp(190px,58vw,240px);
+  filter:drop-shadow(0 0 26px rgba(85,246,255,.2));animation:v4float 7s ease-in-out infinite}
+@keyframes v4float{50%{transform:translateY(-7px)}}
+.v4-plate{position:absolute;left:3%;right:3%;bottom:1%;height:9%;border-radius:50%;
+  border:1px solid rgba(130,225,255,.34);
+  background:radial-gradient(ellipse at 50% 40%,rgba(85,246,255,.2),rgba(60,40,140,.12) 60%,transparent 74%);
+  box-shadow:0 0 22px rgba(85,246,255,.24)}
+.v4-tier{position:absolute;border:1px solid rgba(130,225,255,.5);border-radius:5px 5px 9px 9px;
+  background:linear-gradient(180deg,rgba(70,120,255,.24),rgba(18,12,56,.62)),
+             repeating-linear-gradient(180deg,rgba(190,240,255,.09) 0 1px,transparent 1px 5px);
+  box-shadow:inset 0 0 22px rgba(85,246,255,.14),0 0 18px rgba(120,80,255,.14)}
+.v4-tier:before{content:"";position:absolute;left:-1px;right:-1px;top:-40%;height:80%;border-radius:50%;
+  border:1px solid rgba(150,235,255,.46);
+  background:radial-gradient(ellipse at 50% 45%,rgba(85,246,255,.2),rgba(26,16,74,.6) 72%)}
+.v4-tier.t3{left:8%;width:84%;bottom:10%;height:25%}
+.v4-tier.t2{left:17%;width:66%;bottom:34%;height:21%}
+.v4-tier.t1{left:25%;width:50%;bottom:54%;height:18%}
+.v4-candles{position:absolute;left:24%;width:52%;bottom:69.5%;height:15%;z-index:4}
+.v4-candle{position:absolute;width:3px;height:clamp(9px,2.6vw,12px);transform:translate(-50%,-100%);border-radius:1px;
+  background:linear-gradient(180deg,#eafcff,#7fd8ff 55%,#5b6bff);box-shadow:0 0 6px rgba(120,225,255,.75)}
+.v4-candle .flame{position:absolute;left:50%;bottom:100%;width:5px;height:9px;opacity:0;
+  transform:translate(-50%,0) scale(.2);transform-origin:50% 100%;
+  transition:opacity .3s ease,transform .35s ease;
+  border-radius:50% 50% 45% 45%/62% 62% 38% 38%;
+  background:radial-gradient(ellipse at 50% 72%,#ffffff,#d2f9ff 40%,#8f7bff 74%,rgba(140,120,255,0));
+  box-shadow:0 0 8px rgba(160,242,255,.9),0 0 16px rgba(120,120,255,.6)}
+.v4-candle.lit .flame{opacity:1;transform:translate(-50%,0) scale(1);animation:v4flick 1.1s ease-in-out infinite alternate}
+@keyframes v4flick{0%{transform:translate(-50%,0) scale(1,.96)}45%{transform:translate(-48%,-1px) scale(1.08,1.04)}100%{transform:translate(-52%,0) scale(.94,1.06)}}
+.v4-rings{position:absolute;inset:0;perspective:640px;pointer-events:none}
+.v4-rings i{position:absolute;left:6%;right:6%;top:42%;height:40%;border-radius:50%;
+  border:1px solid rgba(120,220,255,.26);animation:v4spin 16s linear infinite}
+.v4-rings i:nth-child(2){left:14%;right:14%;top:48%;height:32%;border-color:rgba(190,140,255,.3);animation-duration:11s;animation-direction:reverse}
+.v4-rings i:nth-child(3){left:0;right:0;top:36%;height:48%;border-color:rgba(85,246,255,.16);animation-duration:23s}
+@keyframes v4spin{from{transform:rotateX(74deg) rotate(0)}to{transform:rotateX(74deg) rotate(360deg)}}
+
+/* 文案区 */
+.v4-copy{position:relative;z-index:3;width:min(100%,460px);text-align:center}
+.v4-kicker{font:11px ui-monospace,monospace;letter-spacing:4px;color:#7fe9ff;opacity:.85;min-height:14px}
+.v4-line{font-size:clamp(17px,4.6vw,21px);line-height:1.85;color:#eae7ff;margin:10px 0 0;letter-spacing:.5px}
+.v4-sub{font-size:clamp(18px,5vw,24px);font-weight:700;line-height:1.6;margin:10px 0 0;letter-spacing:1px;
+  background:linear-gradient(100deg,#a9f6ff,#c3aeff 55%,#ffa6ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v4-sub:empty{display:none}
+.v4-btn{display:block;width:100%;max-width:320px;margin:22px auto 0;padding:16px;font-size:16px;letter-spacing:1px;border-radius:14px;animation:v4pulse 2.8s ease-in-out infinite}
+.v4-btn:disabled{opacity:.62;animation:none}
+.v4-btn.v4-fade{opacity:0;pointer-events:none;transition:opacity .7s ease}
+@keyframes v4pulse{50%{box-shadow:0 0 34px rgba(120,200,255,.5)}}
+
+/* 愿望输入 */
+.v4-wishbox{display:none;margin:18px auto 0;width:100%;max-width:360px;text-align:left}
+.v4-wishbox.on{display:block;animation:reveal .6s ease both}
+.v4-wishbox textarea,.v4-c-edit textarea{width:100%;min-height:72px;resize:vertical;background:rgba(6,10,26,.92);
+  border:1px solid rgba(120,180,255,.42);border-radius:12px;padding:11px 13px;color:#eef0ff;font-size:14px;line-height:1.7;
+  outline:none;text-align:left;letter-spacing:0}
+.v4-wishbox textarea:focus,.v4-c-edit textarea:focus{border-color:#55f6ff;box-shadow:0 0 0 3px rgba(85,246,255,.14)}
+.v4-wishrow{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:9px;flex-wrap:wrap}
+.v4-wishstate{font:11px ui-monospace,monospace;color:#7ffbe0}
+
+/* 黑屏与纪念卡 */
+.v4-black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.1s ease;z-index:4}
+.v4-black.on{opacity:1}
+.v4-card-layer{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:18px;
+  opacity:0;pointer-events:none;transition:opacity 1.1s ease;overflow-y:auto}
+.v4-card-layer.on{opacity:1;pointer-events:auto}
+.v4-card{position:relative;width:min(100%,392px);max-height:calc(100dvh - 36px);overflow-y:auto;overflow-x:hidden;
+  padding:26px 22px 22px;border-radius:22px;border:1px solid rgba(155,114,255,.55);
+  background:radial-gradient(ellipse at 18% 0%,rgba(72,42,152,.55),transparent 62%),
+             radial-gradient(ellipse at 88% 100%,rgba(20,110,150,.42),transparent 62%),
+             linear-gradient(165deg,rgba(19,18,51,.94),rgba(6,7,15,.97));
+  box-shadow:0 24px 70px rgba(0,0,0,.78),0 0 52px rgba(120,90,255,.26),inset 0 1px 0 rgba(255,255,255,.08)}
+.v4-card-layer.on .v4-card{animation:v4cardIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes v4cardIn{from{opacity:0;transform:translateY(18px) scale(.955);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.v4-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:radial-gradient(1.4px 1.4px at 8% 12%,#cdefff,transparent),
+                   radial-gradient(1.2px 1.2px at 92% 8%,#e8d4ff,transparent),
+                   radial-gradient(1.4px 1.4px at 95% 54%,#b8e8ff,transparent),
+                   radial-gradient(1px 1px at 6% 62%,#ffe0f6,transparent),
+                   radial-gradient(1.2px 1.2px at 90% 88%,#d6ecff,transparent),
+                   radial-gradient(1px 1px at 12% 92%,#ffffff,transparent)}
+.v4-card:after{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(190,235,255,.09),transparent);animation:v4sweep 7s ease-in-out infinite}
+@keyframes v4sweep{0%,60%{left:-60%}100%{left:130%}}
+.v4-c-top{position:relative;z-index:1;text-align:center;font:9.5px ui-monospace,monospace;letter-spacing:2.2px;color:#8fe6ff;opacity:.9}
+.v4-c-title{position:relative;z-index:1;text-align:center;font-size:clamp(27px,8.2vw,36px);font-weight:800;letter-spacing:.15em;
+  margin:15px 0 2px;padding-right:.15em;
+  background:linear-gradient(100deg,#a9f6ff,#bda8ff 45%,#ff9fe0);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 16px rgba(140,200,255,.35))}
+.v4-c-name{position:relative;z-index:1;text-align:center;font-size:15px;letter-spacing:3px;color:#e6e2ff;margin-top:8px}
+.v4-c-rule{position:relative;z-index:1;height:1px;margin:18px 0 16px;
+  background:linear-gradient(90deg,transparent,rgba(85,246,255,.6),rgba(255,79,216,.55),transparent)}
+.v4-c-wishlabel{position:relative;z-index:1;font:9px ui-monospace,monospace;letter-spacing:2px;color:#9fe0ff;opacity:.85;margin-bottom:7px}
+.v4-c-wish{position:relative;z-index:1;font-size:15px;line-height:1.9;color:#f2efff;padding:12px 14px;white-space:pre-wrap;word-break:break-word;
+  border-left:2px solid #55f6ff;border-radius:0 10px 10px 0;
+  background:linear-gradient(90deg,rgba(85,246,255,.1),rgba(155,114,255,.03))}
+.v4-c-wish.empty{color:#968fbb;font-style:italic;border-left-color:#6b5fb8}
+.v4-c-edit{display:none}
+.v4-c-edit.on{display:block;margin-bottom:12px;animation:reveal .45s ease both}
+.v4-c-bless{position:relative;z-index:1;margin-top:16px;font-size:14px;line-height:1.95;color:#d7d2ff;text-align:center;letter-spacing:.5px}
+.v4-c-foot{position:relative;z-index:1;margin-top:20px;text-align:center;font:9.5px ui-monospace,monospace;letter-spacing:2px;color:#8a86ad}
+.v4-c-tools{position:relative;z-index:1;display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.v4-link{background:rgba(155,114,255,.08);border:1px solid rgba(155,114,255,.5);color:#cfc6ff;border-radius:99px;padding:8px 13px;font-size:12px}
+.v4-link:hover{border-color:#8fd9ff;color:#eaf9ff}
+.v4-stage.card .v4-close{opacity:0;pointer-events:none;transition:opacity .4s}
+.v4-close{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:8;background:rgba(10,10,26,.6);
+  border:1px solid rgba(155,114,255,.4);color:#b9b2e0;border-radius:99px;padding:7px 13px;font-size:12px}
+@media(min-width:700px){.v4-cake{width:340px;height:312px}.v4-card{width:min(100%,440px);padding:34px 30px 28px}.v4-c-title{font-size:40px}.v4-c-wish,.v4-c-bless{font-size:15.5px}.v4-copy{max-width:520px}.v4-line{font-size:22px}.v4-sub{font-size:26px}.v4-btn{max-width:340px}}
+@media(max-width:390px){.v4-copy{padding:0}.v4-card{padding:22px 17px 18px}}
+@media(max-height:560px){.v4-cake{width:170px;height:158px}.v4-line{font-size:15px}}
+
+</style>
+</head>
+<body>
+<div class="overlay" id="gate">
+  <div class="panel unlock">
+    <div class="eyebrow">SECURE CONNECTION // 16 YEARS ONLINE</div>
+    <div style="font-size:48px;margin:12px">⌁</div>
+    <h2>访问权限验证</h2>
+    <p class="muted">检测到一份专属生日补给包。<br>输入通行码，启动惊喜程序。</p>
+    <input id="pass" inputmode="numeric" maxlength="12" placeholder="ENTER ACCESS CODE" aria-label="访问密码">
+    <button class="btn primary" style="width:100%" onclick="unlock()">解锁生日彩蛋 →</button>
+    <p class="hint">默认通行码：1616（可在网页代码中修改）<br>友情提示：这是趣味入口，不是真正的安全验证。</p>
+  </div>
+</div>
+<header class="wrap top"><div><span class="dot"></span>SYSTEM ONLINE</div><div>F.K.X // 2026</div></header>
+<main id="site" class="hidden">
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">✦ A SPECIAL TRANSMISSION FOR YOU ✦</div>
+    <h1>HAPPY<br><span>BIRTHDAY</span><br>F.K.X.</h1>
+    <p class="sub">方凯欣 · 16岁快乐<br>你的新版本已经安装完毕。<br>本年度 bug：可爱得有点超标。</p>
+    <div class="glitch">STATUS: LEVEL 16 UNLOCKED // PARTY MODE ON</div>
+    <div style="margin-top:28px"><button class="btn primary" onclick="document.querySelector('#surprise').scrollIntoView({behavior:'smooth'})">启动惊喜程序 ↓</button></div>
+  </div>
+</section>
+<section class="wrap section" id="surprise">
+  <div class="section-head"><div><div class="kicker">01 // SYSTEM UPDATE</div><h2>十六级，正式上线。</h2></div><div class="eyebrow">NEW PATCH</div></div>
+  <div class="grid">
+    <div class="panel tile"><div class="emoji">🚀</div><div><strong>等级提升</strong><p>LV.15 → LV.16<br>解锁更多奇奇怪怪的可能。</p></div></div>
+    <div class="panel tile"><div class="emoji">🧠</div><div><strong>智慧 +16</strong><p>偶尔靠谱，时常超常发挥。</p></div></div>
+    <div class="panel tile"><div class="emoji">🍀</div><div><strong>好运加载中</strong><p>愿好事像系统通知一样连续弹出。</p></div></div>
+    <div class="panel tile"><div class="emoji">🛡️</div><div><strong>烦恼防火墙</strong><p>自动拦截无聊，允许快乐通行。</p></div></div>
+  </div>
+</section>
+<section class="wrap section" id="classified">
+  <div class="section-head"><div><div class="kicker">02 // CLASSIFIED FILE</div><h2>机密情报档案</h2></div><div class="eyebrow">内部资料 · 请勿外传</div></div>
+  <div class="panel dossier">
+    <div class="dossier-top"><span>档案编号：FKX-0016</span><span class="stamp">绝密 · 已解封</span></div>
+    <div class="profile"><div class="profile-mark">FK<span>.</span>X</div><div><div class="kicker">TARGET PROFILE / 目标人物</div><h3>方凯欣</h3><p class="muted">身份：今日寿星　｜　当前等级：16</p></div></div>
+    <div class="scanline"></div>
+    <div class="intel-title"><span>已确认情报</span><span class="muted">3 ITEMS FOUND</span></div>
+    <div class="intel-list">
+      <div class="intel-item"><b>01</b><div><strong>升级事件已确认</strong><p>目标人物正式进入 16 岁版本。新一轮冒险权限已开启。</p></div><em>CONFIRMED</em></div>
+      <div class="intel-item"><b>02</b><div><strong>今日特权已生效</strong><p>可以优先选择蛋糕口味，并合法接受所有生日祝福。</p></div><em>APPROVED</em></div>
+      <div class="intel-item"><b>03</b><div><strong>危险程度：过于特别</strong><p>据观察，目标人物今天的主角光环明显超标。</p></div><em>CLASSIFIED</em></div>
+    </div>
+    <div class="decrypt-box"><div class="kicker">ENCRYPTED MESSAGE / 加密信息</div><p class="muted">检测到一段专属信息。授权后即可读取。</p><button class="btn primary small" id="decryptBtn" onclick="decryptMessage()">解密并读取情报 ↗</button><div id="secretMessage" class="secret-message hidden">真正的机密其实很简单：希望你新的一岁，能遇见更多有趣的人和事，想做的事情都有机会实现。<strong>方凯欣，16 岁生日快乐！</strong></div></div>
+    <div class="dossier-bottom"><span>文件状态：已归档</span><span>最后更新：今日 00:00</span></div>
+  </div>
+</section>
+<section class="wrap section">
+  <div class="section-head"><div><div class="kicker">03 // MESSAGE ENCRYPTED</div><h2>一封不太正经的信</h2></div></div>
+  <div class="panel">
+    <div class="letter">致方凯欣：
+
+恭喜你成功抵达 <b>16 岁</b> 这个新版本！
+
+从今天起，你将获得：
+✔ 快乐体验卡（长期有效）
+✔ 好运加成包（随机触发）
+✔ 朋友支持服务（不定期在线）
+
+希望你新的一岁：
+烦恼少一点，快乐多一点；
+想做的事都能慢慢实现；
+遇到困难时，也别忘了自己其实很厉害。
+
+最后，系统郑重提醒：
+<b>今天你最大，蛋糕你先选。</b>
+
+—— 一个认真准备这份小礼物的人</div>
+  </div>
+</section>
+<section class="wrap section">
+  <div class="section-head"><div><div class="kicker">04 // MINI GAME</div><h2>幸运数字扫描器</h2></div></div>
+  <div class="panel gamebox">
+    <p class="muted">点击按钮，扫描你今天的幸运指数。科学依据：开心就对了。</p>
+    <div class="game-number" id="luck">--</div>
+    <div class="game-result" id="luckText">等待启动扫描……</div>
+    <button class="btn primary" style="margin-top:12px" onclick="scanLuck()">开始扫描 ✦</button>
+  </div>
+</section>
+
+<section class="wrap section" id="birthdayCracker">
+  <div class="section-head">
+    <div><div class="kicker">05 // BIRTHDAY CRACKER</div><h2>生日密码破解器</h2></div>
+    <div class="eyebrow">LOCKED MEMORY</div>
+  </div>
+  <div class="panel cracker-panel" id="crackerPanel">
+    <div class="cracker-content">
+      <div class="kicker">生日专属加密终端 / PERSONAL ACCESS TERMINAL</div>
+      <p class="muted">系统生成了一个 0 到 100 之间的生日密码。你有 <b style="color:var(--cyan)">10 次机会</b> 解开它！</p>
+      <div class="cracker-meta">
+        <span class="cracker-chip">密码范围：0—100</span>
+        <span class="cracker-chip" id="crackerRemaining">剩余机会：10 次</span>
+      </div>
+      <div class="cracker-code" aria-label="输入生日密码">
+        <input class="cracker-digit" id="crackerInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="生日密码" placeholder="···">
+      </div>
+      <div class="cracker-feedback" id="crackerFeedback" role="status" aria-live="polite">等待输入。输入一个 0 到 100 之间的整数，点击开始破解。</div>
+      <div class="cracker-actions">
+        <button class="btn primary" id="crackerGuessBtn" type="button" onclick="guessBirthdayCode()">提交猜测 ↗</button>
+        <button class="btn small" id="crackerRestartBtn" type="button" onclick="restartBirthdayCracker()">重新生成密码 ↻</button>
+      </div>
+      <div class="cracker-history" id="crackerHistory" aria-label="猜测记录"></div>
+      <div id="crackerBlessing" class="cracker-blessing hidden" aria-live="polite">
+        <div style="font-size:30px">🔓 ✦ 🎂</div>
+        <b style="color:#8fffd0">生日权限已解锁！</b><br>
+        恭喜你破解成功！愿新一岁的每一天都像此刻一样，惊喜不断、闪闪发光。<br>
+        <strong style="color:var(--cyan)">方凯欣，生日快乐！愿所有美好如约而至。</strong>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap section">
+  <div class="panel" style="text-align:center;padding:28px 20px">
+    <div class="kicker">06 // FINAL TRANSMISSION · THE LAST CANDLE</div>
+    <div style="font-size:42px;margin:12px">🎂</div>
+    <h2 style="margin:0 0 10px">最后一支蜡烛</h2>
+    <p class="muted">收下祝福、吃到蛋糕、开开心心。<br>还有最后一件事：点亮、许愿、吹灭。</p>
+    <button class="btn primary" onclick="finale()">领取终极彩蛋</button>
+    <p id="finalText" class="game-result" style="margin-top:18px"></p>
+  </div>
+</section>
+<footer class="wrap footer">END OF TRANSMISSION · MADE WITH FRIENDSHIP & PIXELS</footer>
+
+<!-- ================= V4 // THE LAST CANDLE ================= -->
+<div class="v4-stage hidden" id="v4Stage" role="dialog" aria-modal="true" aria-label="最后一支蜡烛">
+  <div class="v4-stars" id="v4Stars"></div>
+  <div class="v4-holo"></div>
+  <button class="v4-close" id="v4CloseBtn" type="button">收起 ✕</button>
+
+  <div class="v4-cake" id="v4Cake">
+    <div class="v4-rings"><i></i><i></i><i></i></div>
+    <div class="v4-tier t3"></div>
+    <div class="v4-tier t2"></div>
+    <div class="v4-tier t1"></div>
+    <div class="v4-candles" id="v4Candles"></div>
+    <div class="v4-plate"></div>
+  </div>
+
+  <div class="v4-copy">
+    <div class="v4-kicker" id="v4Kicker">FINAL SECRET</div>
+    <div class="v4-line" id="v4Line">最后的惊喜，尚未开启。</div>
+    <div class="v4-sub" id="v4Sub"></div>
+
+    <div class="v4-wishbox" id="v4WishBox">
+      <textarea id="v4WishInput" maxlength="80" placeholder="写下一句，只属于自己的愿望……" aria-label="写下愿望"></textarea>
+      <div class="v4-wishrow">
+        <button class="btn small" id="v4WishSave" type="button">保存愿望 ✓</button>
+        <span class="v4-wishstate" id="v4WishState"></span>
+      </div>
+    </div>
+
+    <button class="btn primary v4-btn" id="v4Btn" type="button">点亮属于你的16岁 ✦</button>
+  </div>
+
+  <div class="v4-black" id="v4Black"></div>
+
+  <div class="v4-card-layer" id="v4CardLayer">
+    <div class="v4-card">
+      <div class="v4-c-top">PERSONAL TIME CAPSULE · 0016</div>
+      <div class="v4-c-title">TO THE FUTURE</div>
+      <div class="v4-c-name">致未来的方凯欣</div>
+      <div class="v4-c-rule"></div>
+      <div class="v4-c-wishlabel">MY WISH / 我的愿望</div>
+      <div class="v4-c-wish" id="v4CardWish"></div>
+      <div class="v4-c-edit" id="v4CardEdit">
+        <textarea id="v4CardWishInput" maxlength="80" placeholder="写下一句，只属于自己的愿望……" aria-label="修改愿望"></textarea>
+        <div class="v4-wishrow">
+          <button class="btn small" id="v4CardWishSave" type="button">保存 ✓</button>
+          <button class="btn small" id="v4CardWishCancel" type="button">取消</button>
+        </div>
+      </div>
+      <div class="v4-c-bless">愿你始终有勇气奔赴热爱，<br>也有底气成为自己。</div>
+      <div class="v4-c-foot">16 YEARS OLD · A NEW STORY BEGINS</div>
+      <div class="v4-c-tools">
+        <button class="v4-link" id="v4EditWishBtn" type="button">修改愿望 ✎</button>
+        <button class="v4-link" id="v4ReplayBtn" type="button">再看一次 ↻</button>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script>
+// 修改这里即可更换入口密码
+const ACCESS_CODE = "1616";
+function unlock(){
+  const value=document.getElementById('pass').value.trim();
+  if(value===ACCESS_CODE){
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('site').classList.remove('hidden');
+    burst();
+  }else{
+    document.getElementById('pass').value='';
+    document.getElementById('pass').placeholder='密码不对，再试一次';
+    toast('访问失败：请检查通行码 🤖');
+  }
+}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2300)}
+function scanLuck(){
+  const n=Math.floor(Math.random()*101);
+  document.getElementById('luck').textContent=n+'%';
+  const words=n>85?'欧气爆棚！今天建议买彩票……开玩笑的！':n>60?'好运正在靠近，保持这个状态！':n>30?'平稳运行，快乐正在后台更新。':'系统检测：需要一块蛋糕立即修复！';
+  document.getElementById('luckText').textContent=words;
+  burst();
+}
+function finale(){ v4Open(); }
+function decryptMessage(){
+  document.getElementById('secretMessage').classList.remove('hidden');
+  const button=document.getElementById('decryptBtn');
+  button.textContent='情报已解密 ✓'; button.disabled=true;
+  burst(); toast('权限验证通过：隐藏情报已读取');
+}
+function burst(){
+  const colors=['#55f6ff','#ff4fd8','#9b72ff','#ffffff'];
+  for(let i=0;i<65;i++){
+    const p=document.createElement('i');p.style.cssText=`position:fixed;z-index:30;left:${Math.random()*100}vw;top:-10px;width:6px;height:10px;background:${colors[i%4]};border-radius:2px;pointer-events:none;`;
+    document.body.appendChild(p);
+    const x=(Math.random()-.5)*220,y=window.innerHeight+80,d=900+Math.random()*900;
+    p.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${Math.random()*700}deg)`,opacity:0}],{duration:d,easing:'cubic-bezier(.2,.7,.3,1)'});
+    setTimeout(()=>p.remove(),d);
+  }
+}
+
+// V3：生日密码破解器。每局生成 0—100 的随机整数，最多猜 10 次。
+let birthdaySecret = 0;
+let birthdayAttempts = 0;
+let birthdayGameOver = false;
+
+function restartBirthdayCracker(){
+  birthdaySecret = Math.floor(Math.random() * 101);
+  birthdayAttempts = 0;
+  birthdayGameOver = false;
+  const input = document.getElementById('crackerInput');
+  const feedback = document.getElementById('crackerFeedback');
+  const remaining = document.getElementById('crackerRemaining');
+  const history = document.getElementById('crackerHistory');
+  const blessing = document.getElementById('crackerBlessing');
+  const guessBtn = document.getElementById('crackerGuessBtn');
+  const panel = document.getElementById('crackerPanel');
+  input.value = '';
+  input.disabled = false;
+  guessBtn.disabled = false;
+  guessBtn.textContent = '提交猜测 ↗';
+  feedback.className = 'cracker-feedback';
+  feedback.textContent = '新密码已生成！输入一个 0 到 100 之间的整数，开始破解。';
+  remaining.textContent = '剩余机会：10 次';
+  history.innerHTML = '';
+  blessing.classList.add('hidden');
+  panel.classList.remove('cracker-success');
+}
+
+function guessBirthdayCode(){
+  if(birthdayGameOver) return;
+  const input = document.getElementById('crackerInput');
+  const feedback = document.getElementById('crackerFeedback');
+  const remaining = document.getElementById('crackerRemaining');
+  const history = document.getElementById('crackerHistory');
+  const value = input.value.trim();
+
+  if(!/^\d+$/.test(value) || Number(value) < 0 || Number(value) > 100){
+    feedback.className = 'cracker-feedback bad';
+    feedback.textContent = '请输入 0 到 100 之间的整数哦！';
+    input.focus();
+    return;
+  }
+
+  const guess = Number(value);
+  birthdayAttempts++;
+  const left = 10 - birthdayAttempts;
+  remaining.textContent = '剩余机会：' + left + ' 次';
+
+  const record = document.createElement('div');
+  record.className = 'cracker-attempt';
+  const recordGuess = document.createElement('b');
+  recordGuess.textContent = String(guess);
+  const recordHint = document.createElement('span');
+  recordHint.textContent = guess === birthdaySecret ? '破解成功' : (guess > birthdaySecret ? '猜大了 ↓' : '猜小了 ↑');
+  record.append(recordGuess, recordHint);
+  history.appendChild(record);
+
+  if(guess === birthdaySecret){
+    birthdayGameOver = true;
+    feedback.className = 'cracker-feedback good';
+    feedback.textContent = '密码正确！生日权限正在解锁……';
+    document.getElementById('crackerBlessing').classList.remove('hidden');
+    document.getElementById('crackerPanel').classList.add('cracker-success');
+    input.disabled = true;
+    document.getElementById('crackerGuessBtn').disabled = true;
+    burst();
+    setTimeout(()=>{toast('生日密码破解成功！专属祝福已解锁 ✨');},350);
+  }else if(left === 0){
+    birthdayGameOver = true;
+    feedback.className = 'cracker-feedback bad';
+    feedback.textContent = '十次机会已用完！本轮正确密码是 ' + birthdaySecret + '。别灰心，再试一次吧！';
+    input.disabled = true;
+    document.getElementById('crackerGuessBtn').disabled = true;
+  }else{
+    feedback.className = 'cracker-feedback';
+    feedback.textContent = guess > birthdaySecret
+      ? '猜大了！正确密码比 ' + guess + ' 更小。继续尝试吧！'
+      : '猜小了！正确密码比 ' + guess + ' 更大。继续尝试吧！';
+    input.value = '';
+    input.focus();
+  }
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  restartBirthdayCracker();
+  const crackerInput = document.getElementById('crackerInput');
+  if(crackerInput){
+    crackerInput.addEventListener('keydown',e=>{
+      if(e.key === 'Enter') guessBirthdayCode();
+    });
+    crackerInput.addEventListener('input',()=>{
+      crackerInput.value = crackerInput.value.replace(/\D/g,'').slice(0,3);
+    });
+  }
+});
+/* ================= V4 // THE LAST CANDLE 最后一支蜡烛 =================
+   四幕仪式：全息蛋糕降临 → 点亮蜡烛 → 许愿/吹灭 → 未来纪念卡
+   只接管终极彩蛋，不改动其它模块逻辑。 */
+const V4_WISH_KEY = 'fkx_v4_wish';
+let v4Wish = '';
+let v4Act = 0;              // 1 降临 2 点烛 3 许愿 4 吹灭 5 纪念卡
+let v4Timers = [];
+
+function v4Later(fn, ms){ const id = setTimeout(fn, ms); v4Timers.push(id); return id; }
+function v4ClearTimers(){ v4Timers.forEach(clearTimeout); v4Timers = []; }
+
+function v4LoadWish(){
+  try { v4Wish = localStorage.getItem(V4_WISH_KEY) || ''; } catch(e){ v4Wish = ''; }
+}
+function v4StoreWish(v){
+  v4Wish = v;
+  try { localStorage.setItem(V4_WISH_KEY, v); } catch(e){}
+}
+
+function v4BuildStars(){
+  const box = document.getElementById('v4Stars');
+  if(!box || box.dataset.done) return;
+  box.dataset.done = '1';
+  let html = '';
+  for(let i = 0; i < 70; i++){
+    html += '<span class="v4-star" style="left:' + (Math.random()*100).toFixed(2) + '%;top:' + (Math.random()*100).toFixed(2) +
+            '%;--dur:' + (2.6 + Math.random()*3.6).toFixed(2) + 's;--delay:' + (Math.random()*3).toFixed(2) + 's"></span>';
+  }
+  box.innerHTML = html;
+}
+
+// 16 支蜡烛，按椭圆环分布，带前后层次
+function v4BuildCandles(){
+  const ring = document.getElementById('v4Candles');
+  if(!ring || ring.dataset.done) return;
+  ring.dataset.done = '1';
+  let html = '';
+  for(let i = 0; i < 16; i++){
+    const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
+    const x = (50 + 45 * Math.cos(a)).toFixed(2);
+    const y = (52 + 26 * Math.sin(a)).toFixed(2);
+    const z = Math.round((Math.sin(a) + 1) * 9) + 2;
+    html += '<span class="v4-candle" style="left:' + x + '%;top:' + y + '%;z-index:' + z + '"><span class="flame"></span></span>';
+  }
+  ring.innerHTML = html;
+}
+
+function v4SetCopy(kicker, line, sub){
+  document.getElementById('v4Kicker').textContent = kicker || '';
+  document.getElementById('v4Line').innerHTML = line || '';
+  document.getElementById('v4Sub').textContent = sub || '';
+}
+
+function v4Candles(){ return Array.prototype.slice.call(document.querySelectorAll('#v4Candles .v4-candle')); }
+
+function v4ResetToAct1(){
+  v4ClearTimers();
+  v4Act = 1;
+  const stage = document.getElementById('v4Stage');
+  stage.classList.remove('lit', 'blown', 'card');
+  document.getElementById('v4Black').classList.remove('on');
+  v4Candles().forEach(function(c){ c.classList.remove('lit'); });
+  document.getElementById('v4WishBox').classList.remove('on');
+  document.getElementById('v4WishState').textContent = '';
+  const btn = document.getElementById('v4Btn');
+  btn.disabled = false;
+  btn.classList.remove('v4-fade');
+  btn.style.display = 'block';
+  btn.textContent = '点亮属于你的16岁 ✦';
+  v4SetCopy('FINAL SECRET', '最后的惊喜，尚未开启。', '');
+  stage.scrollTop = 0;
+}
+
+function v4Open(){
+  const stage = document.getElementById('v4Stage');
+  document.body.classList.add('v4-lock');
+  v4BuildStars();
+  v4BuildCandles();
+  document.getElementById('v4CardLayer').classList.remove('on');
+  document.getElementById('v4CardEdit').classList.remove('on');
+  stage.classList.remove('hidden');
+  v4ResetToAct1();
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ stage.classList.add('on'); });
+  });
+}
+
+function v4Close(){
+  const stage = document.getElementById('v4Stage');
+  v4ClearTimers();
+  stage.classList.remove('on', 'card');
+  document.body.classList.remove('v4-lock');
+  setTimeout(function(){ stage.classList.add('hidden'); }, 900);
+}
+
+// 第二幕：依次点亮蜡烛
+function v4Light(){
+  if(v4Act !== 1) return;
+  v4Act = 2;
+  const stage = document.getElementById('v4Stage');
+  const btn = document.getElementById('v4Btn');
+  btn.disabled = true;
+  btn.textContent = '烛火点亮中……';
+  v4SetCopy('IGNITION SEQUENCE', '正在点亮属于你的十六支蜡烛……', '');
+
+  const candles = v4Candles();
+  candles.forEach(function(c, i){
+    v4Later(function(){ c.classList.add('lit'); }, 160 + i * 130);
+  });
+
+  v4Later(function(){
+    stage.classList.add('lit');
+    v4Act = 3;
+    v4SetCopy('MAKE A WISH', '现在，闭上眼睛。', '为自己许下一个愿望。');
+    const box = document.getElementById('v4WishBox');
+    box.classList.add('on');
+    document.getElementById('v4WishInput').value = v4Wish;
+    document.getElementById('v4WishState').textContent = v4Wish ? '已保存的愿望已载入 ✓' : '';
+    btn.disabled = false;
+    btn.textContent = '吹灭蜡烛';
+    burst();
+  }, 160 + candles.length * 130 + 650);
+}
+
+// 第三幕：吹灭蜡烛
+function v4Blow(){
+  if(v4Act !== 3) return;
+  v4Act = 4;
+  const stage = document.getElementById('v4Stage');
+  const btn = document.getElementById('v4Btn');
+  btn.disabled = true;
+  btn.textContent = '……';
+  btn.classList.add('v4-fade');
+  document.getElementById('v4WishBox').classList.remove('on');
+  v4SetCopy('WISH SEALED', '愿望已封存。', '');
+
+  const candles = v4Candles();
+  candles.slice().reverse().forEach(function(c, i){
+    v4Later(function(){ c.classList.remove('lit'); }, i * 70);
+  });
+
+  v4Later(function(){ stage.classList.add('blown'); }, 320);
+  v4Later(function(){ document.getElementById('v4Black').classList.add('on'); }, 1500);
+  v4Later(function(){ v4ShowCard(); }, 2950);
+}
+
+// 第四幕：未来纪念卡
+function v4ShowCard(){
+  v4Act = 5;
+  v4RenderCardWish();
+  document.getElementById('v4Stage').classList.add('card');
+  document.getElementById('v4CardLayer').classList.add('on');
+  burst();
+  const ft = document.getElementById('finalText');
+  if(ft) ft.textContent = '✦ 终极彩蛋已解锁：最后一支蜡烛';
+}
+
+function v4RenderCardWish(){
+  const el = document.getElementById('v4CardWish');
+  const wish = (v4Wish || '').trim();
+  el.textContent = wish ? '「' + wish + '」' : '（还没有写下愿望，点下面的「修改愿望」补上一句）';
+  el.classList.toggle('empty', !wish);
+}
+
+function v4SaveWish(fromCard){
+  const ta = document.getElementById(fromCard ? 'v4CardWishInput' : 'v4WishInput');
+  const val = (ta.value || '').replace(/\s+$/g, '').slice(0, 80);
+  v4StoreWish(val);
+  if(fromCard){
+    v4RenderCardWish();
+    document.getElementById('v4CardEdit').classList.remove('on');
+  }else{
+    document.getElementById('v4WishState').textContent = val ? '愿望已保存 ✓ 会出现在最终纪念卡上' : '已清空，写一句吧';
+  }
+  toast(val ? '愿望已保存 ✓' : '愿望已清空');
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  v4LoadWish();
+
+  document.getElementById('v4Btn').addEventListener('click', function(){
+    if(v4Act === 1) v4Light();
+    else if(v4Act === 3) v4Blow();
+  });
+
+  document.getElementById('v4CloseBtn').addEventListener('click', v4Close);
+
+  document.getElementById('v4WishSave').addEventListener('click', function(){ v4SaveWish(false); });
+
+  document.getElementById('v4WishInput').addEventListener('input', function(){
+    document.getElementById('v4WishState').textContent = '未保存';
+  });
+
+  document.getElementById('v4EditWishBtn').addEventListener('click', function(){
+    const edit = document.getElementById('v4CardEdit');
+    document.getElementById('v4CardWishInput').value = v4Wish;
+    edit.classList.add('on');
+    document.getElementById('v4CardWishInput').focus();
+  });
+  document.getElementById('v4CardWishSave').addEventListener('click', function(){ v4SaveWish(true); });
+  document.getElementById('v4CardWishCancel').addEventListener('click', function(){
+    document.getElementById('v4CardEdit').classList.remove('on');
+  });
+
+  document.getElementById('v4ReplayBtn').addEventListener('click', function(){
+    document.getElementById('v4CardLayer').classList.remove('on');
+    document.getElementById('v4CardEdit').classList.remove('on');
+    document.getElementById('v4Black').classList.remove('on');
+    document.getElementById('v4Stage').classList.remove('blown', 'card');
+    v4ResetToAct1();
+  });
+});
+
+</script>
+</body>
+</html>
